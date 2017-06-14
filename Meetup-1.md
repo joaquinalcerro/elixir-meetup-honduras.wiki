@@ -157,6 +157,6 @@ list_workers = Enum.map(1..50, fn(x) -> Node.spawn(:"node_dos@Joaquins-MacBook-A
 
 {:ok, archivo} = File.read("<<DIRECTORIO>>/us-cities-sample.csv")
 
-8. Ejecutamos la tarea de manera paralela en el nodo 2.
+9. Ejecutamos la tarea de manera paralela en el nodo 2.
 
 archivo |> String.split("\n") |> Enum.filter(&String.contains?(&1, "Chicago")) |> Enum.take(40) |> Enum.map(&String.split(&1, ",")) |> Enum.map(&Enum.at(&1, 1)) |> Enum.each(fn city -> Enum.at(list_workers, Enum.random(0..49)) |> send({self(), city}) end)
