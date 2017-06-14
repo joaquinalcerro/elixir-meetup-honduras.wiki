@@ -1,8 +1,7 @@
 # Ejercicios del Meetup 1
 
 ## Ejercicio 1
-**Transformando una lista CSV**
-**Ejercicio transformación**
+### Transformando una lista CSV
 
 El objetivo de este ejercicio es abrir un archivo de texto CSV y transformarlo hasta obtener un listado de ciudades. Partimos de un archivo extenso de datos y lo vamos reduciendo con cada función que aplicamos.
 
@@ -38,7 +37,8 @@ archivo
 El resultado es una lista con el nombre de 10 ciudades
 
 
-## Creación de Aplicación Demo
+## Ejercicio 2
+### Creación de Aplicación Demo
 
 Ejemplo extraído del libro: The Little Elixir & OTP Guide
 
@@ -53,7 +53,8 @@ Requisito indispensable
 Busca la función apikey al final de cada archivo y agrega el api key recién obtenido dentro de las comillas.
 
 
-## Ejercicio Aplicación Simple -  Sin concurrencia
+## Ejercicio 3
+### Ejercicio Aplicación Simple -  Sin concurrencia
 
 1. Entra al directorio /weather
 2. Abre el “Interactive Shell de Elixir” ejecutando el comando: iex -S mix
@@ -63,7 +64,8 @@ Busca la función apikey al final de cada archivo y agrega el api key recién ob
 |> Enum.each(cities, fn city -> Weather.Worker.temperature_of(city) |> IO.puts() end)
 
 
-## Ejercicio haciendo concurrencia con Task
+## Ejercicio 4
+### Ejercicio haciendo concurrencia con Task
 
 1. Entra al directorio /weather
 2. Abre el “Interactive Shell de Elixir” ejecutando el comando: iex -S mix
@@ -80,7 +82,8 @@ Task.await(tarea)
 |> Enum.map(fn(city) -> Task.async(Weather.Worker, :temperature_of, [city]) end) |> Enum.map(fn(tarea) -> IO.puts(Task.await(tarea)) end)
 
 
-## Ejercicio Aplicación Simple - Con concurrencia
+## Ejercicio 6
+### Ejercicio Aplicación Simple - Con concurrencia
 
 Para este ejemplo se ha creado una función pmap en el Módulo Parallel. Esta función tiene por objeto ejecutar una función en cada elemento de una lista. La ejecución de la función se hace en un proceso separado.
 
@@ -113,7 +116,8 @@ list_workers = Enum.map(1..50, fn(x) -> spawn_link(Weather.Proceso, :loop, []) e
 flush()
 
 
-## Ejercicio distribución - nodos
+## Ejercicio 7
+### Ejercicio distribución - nodos
 
 El objetivo de este ejercicio es simular la existencia de dos nodos distintos y ejecutar de manera concurrente una tarea o función.
 
