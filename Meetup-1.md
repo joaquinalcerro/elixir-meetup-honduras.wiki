@@ -102,13 +102,14 @@ En este ejercicio cada proceso creado solo ejecuta su función y muere.
 
 En este ejercicio creamos 50 procesos distintos los cuales esperan un mensaje para ejecutar su tarea. Estos procesos estarán en ejecución hasta darles de baja de manera manual.
 
-1. Abre el “Interactive Shell de Elixir” ejecutando el comando: iex -S mix
-2. Creamos los 50 procesos y almacenamos cada proceso en una lista:
+1. Entra al directorio /weather
+2. Abre el “Interactive Shell de Elixir” ejecutando el comando: iex -S mix
+3. Creamos los 50 procesos y almacenamos cada proceso en una lista:
 
 list_workers = Enum.map(1..50, fn(x) -> spawn_link(Weather.Proceso, :loop, []) end)
 
-3. Utilizar los comandos utilizados en el ejercicio de transformación anterior
-4. Agrega la siguiente función al final:
+4. Utilizar los comandos utilizados en el ejercicio de transformación anterior
+5. Agrega la siguiente función al final:
 
 |> Enum.each(fn city -> Enum.at(list_workers, Enum.random(0..49)) |> send({self(), city}) end)
 
@@ -124,13 +125,38 @@ El objetivo de este ejercicio es simular la existencia de dos nodos distintos y 
 
 Para lograr lo anterior, se deben desplegar 50 procesos en el nodo que ejecutará la tarea.
 
-1. Abre una sesión de terminal
-2.  Abre el “Interactive Shell de Elixir” ejecutando el comando: iex —sname nodo_uno -S mix
-3. Mostrar lista de nodos (Node.list)
-4. Conectar nodos (Node.connect :”node_xxx@nombrepc”
-5. Levantar proceso en otro nodo ( Node.spawn(:”node_xxx@nombrepx”, Weather.Proceso, :loop, []) )
+1. Entra al directorio /weather
+2. Abre una sesión de terminal
+3. Abre el “Interactive Shell de Elixir” ejecutando el comando:
+
+iex —sname nodo_uno -S mix
+
+4. Abre otra sesión de terminal
+5. Abre el “Interactive Shell de Elixir” ejecutando el comando:
+
+iex —sname nodo_dos -S mix
+
+6. Regresa a la consola del nodo_uno
+7. Para mostrar la lista de nodos a los cuales este nodo esta conectado ejecuta este comando:
+
+Node.list
+
+5. Para conectar los nodos
+
+Node.connect :”nodo_xxx@nombrepc”
+
+6. Despleguemos 50 procesos en el nodo 2. Ejecuta el siguiente comando:
+
+Node.spawn(:”node_xxx@nombrepx”, Weather.Proceso, :loop, [])
+
+7. Creamos una lista de todos los procesos y la guardamos en list_workers
 
 list_workers = Enum.map(1..50, fn(x) -> Node.spawn(:"node_dos@Joaquins-MacBook-Air.home.local", Weather.Proceso, :loop, []) end)
 
-6. {:ok, text} = File.read("/Users/jalcerro/Downloads/us-cities-sample/csv/us-cities-sample.csv")
-7. text |> String.split("\n") |> Enum.filter(&String.contains?(&1, "Chicago")) |> Enum.take(40) |> Enum.map(&String.split(&1, ",")) |> Enum.map(&Enum.at(&1, 1)) |> Enum.each(fn city -> Enum.at(list_workers, Enum.random(0..49)) |> send({self(), city}) end)
+8. Cargamos de nuevo el archivo de ciudades
+
+{:ok, archivo} = File.read("<<DIRECTORIO>>/us-cities-sample.csv")
+
+8. Ejecutamos la tarea de manera paralela en el nodo 2.
+
+archivo |> String.split("\n") |> Enum.filter(&String.contains?(&1, "Chicago")) |> Enum.take(40) |> Enum.map(&String.split(&1, ",")) |> Enum.map(&Enum.at(&1, 1)) |> Enum.each(fn city -> Enum.at(list_workers, Enum.random(0..49)) |> send({self(), city}) end)
