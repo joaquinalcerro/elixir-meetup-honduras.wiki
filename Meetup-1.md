@@ -36,3 +36,18 @@ archivo
 |> Enum.map(fn sline -> Enum.at(sline, 1) end)
 
 El resultado es una lista con el nombre de 10 ciudades
+
+
+## Creación de Aplicación Demo
+
+Ejemplo extraído del libro: The Little Elixir & OTP Guide
+
+Esta aplicación tiene por objeto hacer una consulta API al un sitio web para obtener la temperatura ambiente de una ciudad específica.
+
+Requisito indispensable
+
+1. Entrar al sitio https://openweathermap.org/api y obtener API Key
+2. API Key = ??????
+3. Modifica los modulos “/weather/lib/weather/worker” y “/weather/lib/weather/proceso” de la siguiente manera:
+
+Busca la función apikey al final de cada archivo y agrega el api key recién obtenido dentro de las comillas.
