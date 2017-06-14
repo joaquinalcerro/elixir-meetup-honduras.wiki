@@ -82,7 +82,7 @@ Task.await(tarea)
 |> Enum.map(fn(city) -> Task.async(Weather.Worker, :temperature_of, [city]) end) |> Enum.map(fn(tarea) -> IO.puts(Task.await(tarea)) end)
 
 
-## Ejercicio 6
+## Ejercicio 5
 ### Ejercicio Aplicación Simple - Con concurrencia
 
 Para este ejemplo se ha creado una función pmap en el Módulo Parallel. Esta función tiene por objeto ejecutar una función en cada elemento de una lista. La ejecución de la función se hace en un proceso separado.
@@ -97,7 +97,8 @@ En este ejercicio cada proceso creado solo ejecuta su función y muere.
  |> Weather.Parallel.pmap(&Weather.Worker.temperature_of/1)
 
 
-## Ejercicio Aplicación Simple - Con concurrencia - list workers
+## Ejercicio 6
+### Ejercicio Aplicación Simple - Con concurrencia - list workers
 
 En este ejercicio creamos 50 procesos distintos los cuales esperan un mensaje para ejecutar su tarea. Estos procesos estarán en ejecución hasta darles de baja de manera manual.
 
