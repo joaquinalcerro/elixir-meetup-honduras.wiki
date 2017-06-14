@@ -65,16 +65,32 @@ Busca la función apikey al final de cada archivo y agrega el api key recién ob
 
 ## Ejercicio haciendo concurrencia con Task
 
-1. Abre el “Interactive Shell de Elixir” ejecutando el comando: iex -S mix
-2. Guarda la función en la variable tarea:
+1. Entra al directorio /weather
+2. Abre el “Interactive Shell de Elixir” ejecutando el comando: iex -S mix
+3. Guarda la función en la variable tarea:
 
 tarea = Task.async(Weather.Worker, :temperature_of, ["Tegucigalpa"])
 
-3. Ejecuta la tarea con el comando:
+4. Ejecuta la tarea con el comando:
 
 Task.await(tarea)
 
-4. Utilizar los comandos utilizados en el ejercicio de transformación anterior y agrega al final la siguiente función:
+5. Utilizar los comandos utilizados en el ejercicio de transformación anterior y agrega al final la siguiente función:
 
 |> Enum.map(fn(city) -> Task.async(Weather.Worker, :temperature_of, [city]) end) |> Enum.map(fn(tarea) -> IO.puts(Task.await(tarea)) end)
+
+
+## Ejercicio Aplicación Simple - Con concurrencia
+
+Para este ejemplo se ha creado una función pmap en el Módulo Parallel. Esta función tiene por objeto ejecutar una función en cada elemento de una lista. La ejecución de la función se hace en un proceso separado.
+
+En este ejercicio cada proceso creado solo ejecuta su función y muere.
+
+1. Entra al directorio /weather
+2. Abre el “Interactive Shell de Elixir” ejecutando el comando: iex -S mix
+3. Utilizar los comandos utilizados en el ejercicio de transformación anterior
+4. Agrega la siguiente función al final:
+
+ |> Weather.Parallel.pmap(&Weather.Worker.temperature_of/1)
+
 
