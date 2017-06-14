@@ -51,3 +51,30 @@ Requisito indispensable
 3. Modifica los modulos “/weather/lib/weather/worker” y “/weather/lib/weather/proceso” de la siguiente manera:
 
 Busca la función apikey al final de cada archivo y agrega el api key recién obtenido dentro de las comillas.
+
+
+## Ejercicio Aplicación Simple -  Sin concurrencia
+
+1. Entra al directorio /weather
+2. Abre el “Interactive Shell de Elixir” ejecutando el comando: iex -S mix
+3. Utilizar los comandos utilizados en el ejercicio de transformación anterior
+3. Agregar al final la siguiente función:
+
+|> Enum.each(cities, fn city -> Weather.Worker.temperature_of(city) |> IO.puts() end)
+
+
+## Ejercicio haciendo concurrencia con Task
+
+1. Abre el “Interactive Shell de Elixir” ejecutando el comando: iex -S mix
+2. Guarda la función en la variable tarea:
+
+tarea = Task.async(Weather.Worker, :temperature_of, ["Tegucigalpa"])
+
+3. Ejecuta la tarea con el comando:
+
+Task.await(tarea)
+
+4. Utilizar los comandos utilizados en el ejercicio de transformación anterior y agrega al final la siguiente función:
+
+|> Enum.map(fn(city) -> Task.async(Weather.Worker, :temperature_of, [city]) end) |> Enum.map(fn(tarea) -> IO.puts(Task.await(tarea)) end)
+
