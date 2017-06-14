@@ -111,3 +111,21 @@ list_workers = Enum.map(1..50, fn(x) -> spawn_link(Weather.Proceso, :loop, []) e
 3. Para ver todas las respuestas ejecuta el siguiente comando:
 
 flush()
+
+
+## Ejercicio distribución - nodos
+
+El objetivo de este ejercicio es simular la existencia de dos nodos distintos y ejecutar de manera concurrente una tarea o función.
+
+Para lograr lo anterior, se deben desplegar 50 procesos en el nodo que ejecutará la tarea.
+
+1. Abre una sesión de terminal
+2.  Abre el “Interactive Shell de Elixir” ejecutando el comando: iex —sname nodo_uno -S mix
+3. Mostrar lista de nodos (Node.list)
+4. Conectar nodos (Node.connect :”node_xxx@nombrepc”
+5. Levantar proceso en otro nodo ( Node.spawn(:”node_xxx@nombrepx”, Weather.Proceso, :loop, []) )
+
+list_workers = Enum.map(1..50, fn(x) -> Node.spawn(:"node_dos@Joaquins-MacBook-Air.home.local", Weather.Proceso, :loop, []) end)
+
+6. {:ok, text} = File.read("/Users/jalcerro/Downloads/us-cities-sample/csv/us-cities-sample.csv")
+7. text |> String.split("\n") |> Enum.filter(&String.contains?(&1, "Chicago")) |> Enum.take(40) |> Enum.map(&String.split(&1, ",")) |> Enum.map(&Enum.at(&1, 1)) |> Enum.each(fn city -> Enum.at(list_workers, Enum.random(0..49)) |> send({self(), city}) end)
