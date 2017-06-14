@@ -94,3 +94,20 @@ En este ejercicio cada proceso creado solo ejecuta su función y muere.
  |> Weather.Parallel.pmap(&Weather.Worker.temperature_of/1)
 
 
+## Ejercicio Aplicación Simple - Con concurrencia - list workers
+
+En este ejercicio creamos 50 procesos distintos los cuales esperan un mensaje para ejecutar su tarea. Estos procesos estarán en ejecución hasta darles de baja de manera manual.
+
+1. Abre el “Interactive Shell de Elixir” ejecutando el comando: iex -S mix
+2. Creamos los 50 procesos y almacenamos cada proceso en una lista:
+
+list_workers = Enum.map(1..50, fn(x) -> spawn_link(Weather.Proceso, :loop, []) end)
+
+3. Utilizar los comandos utilizados en el ejercicio de transformación anterior
+4. Agrega la siguiente función al final:
+
+|> Enum.each(fn city -> Enum.at(list_workers, Enum.random(0..49)) |> send({self(), city}) end)
+
+3. Para ver todas las respuestas ejecuta el siguiente comando:
+
+flush()
