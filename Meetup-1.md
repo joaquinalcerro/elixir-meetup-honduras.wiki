@@ -151,7 +151,7 @@ Node.spawn(:”node_xxx@nombrepx”, Weather.Proceso, :loop, [])
 
 7. Creamos una lista de todos los procesos y la guardamos en list_workers
 
-list_workers = Enum.map(1..50, fn(x) -> Node.spawn(:"node_dos@Joaquins-MacBook-Air.home.local", Weather.Proceso, :loop, []) end)
+list_workers = Enum.map(1..50, fn(x) -> Node.spawn(:"node_dos@nombrepc", Weather.Proceso, :loop, []) end)
 
 8. Cargamos de nuevo el archivo de ciudades
 
